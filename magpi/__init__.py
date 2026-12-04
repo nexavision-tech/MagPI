@@ -16,6 +16,7 @@ import sys
 # 1. Expose Submodules (The Structural Tree)
 from . import wfs
 from . import ia
+from . import indices  # must be explicit: the catch-all __getattr__ below would otherwise hand back a silent mock
 # geoai requires Python 3.11+ (PEP 646 TypeVarTuple)
 if sys.version_info >= (3, 11):
     from . import geoai

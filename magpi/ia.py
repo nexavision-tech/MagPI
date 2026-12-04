@@ -20,13 +20,16 @@ def NDVI(in_raster, nir_band_id=4, red_band_id=1):
         with rasterio.open(raster_path) as src:
             nir = src.read(nir_band_id).astype('float32')
             red = src.read(red_band_id).astype('float32')
-            
-            np.seterr(divide='ignore', invalid='ignore')
-            ndvi = (nir - red) / (nir + red)
-            ndvi = np.nan_to_num(ndvi, nan=-1.0)
-            
+            if src.nodata is not None:
+                nir[nir == src.nodata] = np.nan
+                red[red == src.nodata] = np.nan
+
+            # Dec 4 2026: unknown pixels stay NaN (nodata), not -1.0, which water masks would read as open water
+            from .indices import ndvi as _ndvi
+            ndvi = _ndvi(nir, red)
+
             out_meta = src.meta.copy()
-            out_meta.update({"driver": "GTiff", "count": 1, "dtype": 'float32'})
+            out_meta.update({"driver": "GTiff", "count": 1, "dtype": 'float32', "nodata": float('nan')})
             
             with rasterio.open(out_raster, "w", **out_meta) as dest:
                 dest.write(ndvi, 1)
