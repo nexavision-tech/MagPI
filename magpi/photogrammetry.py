@@ -3,10 +3,12 @@ import os
 import logging
 import numpy as np
 from .objects import Result
+from ._honest import not_implemented
 from .env import env
 
 logger = logging.getLogger("MagPI_Photogrammetry")
 
+@not_implemented("the old body wrote a text file posing as a shadow mask")
 def ShadowParallaxMask(solar_azimuth, solar_elevation, in_buildings, out_mask, base_raster=None):
     """
     Simulates shadows cast by building footprints based on the solar azimuth and elevation.
@@ -56,6 +58,7 @@ def ShadowParallaxMask(solar_azimuth, solar_elevation, in_buildings, out_mask, b
         logger.error(f"Shadow Parallax computation failed: {e}")
         return Result(None, status=3)
 
+@not_implemented("the old body wrote a text file posing as tie points")
 def AutomatedTiePointGeneration(raster_a, raster_b, method="SHADOW_CORNERS", out_points="tie_points.shp"):
     """
     Automatically generates Ground Control Points (GCPs) between two misaligned images.

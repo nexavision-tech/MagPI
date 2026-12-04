@@ -55,6 +55,15 @@ def mndwi(green, swir1):
     return normalized_difference(green, swir1)
 
 
+def awei_sh(blue, green, nir, swir1, swir2):
+    """Automated Water Extraction Index, shadow version (Feyisa et al. 2014, Remote Sens. Environ. 140:23-35):
+    B + 2.5*G - 1.5*(NIR + SWIR1) - 0.25*SWIR2 on reflectance. Sentinel-2: B02, B03, B08, B11, B12. Water > 0.
+    Built to reject building/terrain shadows that MNDWI can call water (Gem, Dec 4: Bangkok high-rises + khlongs).
+    NaN wherever any input is NaN."""
+    b, g, n, s1, s2 = (np.asarray(x, dtype="float32") for x in (blue, green, nir, swir1, swir2))
+    return (b + np.float32(2.5) * g - np.float32(1.5) * (n + s1) - np.float32(0.25) * s2).astype("float32")
+
+
 def scl_clear(scl):
     """True where the Scene Classification says the ground is visible."""
     return ~np.isin(np.asarray(scl), SCL_NOT_CLEAR)

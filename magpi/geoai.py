@@ -6,6 +6,7 @@ import numpy as np
 from typing import TypeVar, TypeVarTuple, Generic, Any
 
 from .objects import Result
+from ._honest import not_implemented
 
 logger = logging.getLogger("MagPI_GeoAI")
 
@@ -15,6 +16,7 @@ Shape = TypeVarTuple('Shape')
 class GridTensor(Generic[*Shape]):
     pass
 
+@not_implemented("no training loop; the old body logged made-up loss curves")
 def TrainDeepLearningModel(in_folder, out_folder, max_epochs=20, model_type="UNET", batch_size=4, learning_rate=0.001, backbone_model="RESNET34", validation_pct=10):
     logger.info(f"Initiating Open-Source Deep Learning Forge (PyTorch)...")
     logger.info(f"Target Architecture: {model_type} (Backbone: {backbone_model})")
@@ -164,6 +166,7 @@ def ClassifyPixelsUsingDeepLearning(in_raster, out_raster, in_model_definition, 
         logger.error(f"Inference failed: {e}")
         return Result(None, status=3)
 
+@not_implemented("no detector; the old body wrote a fake box at 0,0")
 def DetectObjectsUsingDeepLearning(in_raster, out_feature_class, in_model_definition, padding=0, threshold=0.5, batch_size=4):
     """Placeholder for Object Detection (Bounding Boxes -> Shapefiles)"""
     logger.info("Object Detection module initialized (Standing by for Phase 5 Update).")
@@ -185,6 +188,7 @@ def DetectObjectsUsingDeepLearning(in_raster, out_feature_class, in_model_defini
         
     return Result(out_feature_class)
 
+@not_implemented("no model call; the old body simulated an LLM reply")
 def GenerateInsightsFromMetadata(in_metadata, prompt, model_name="huggingface/transformers"):
     """
     Simulates sending geospatial metadata or statistics to a Local/Remote LLM (Hugging Face)
@@ -214,6 +218,7 @@ def GenerateInsightsFromMetadata(in_metadata, prompt, model_name="huggingface/tr
         logger.error(f"Failed to generate insight: {e}")
         return Result(None, status=3)
 
+@not_implemented("no training; the old body slept and reported success")
 def TrainMachineLearningModel(in_raster, in_training_features, out_model, model_type="RANDOM_FOREST", max_trees=50, max_depth=30):
     """
     Trains a classical Machine Learning model (Random Forest, XGBoost, SVM) on pixel data.
@@ -236,6 +241,7 @@ def TrainMachineLearningModel(in_raster, in_training_features, out_model, model_
         logger.error(f"Failed to train ML model: {e}")
         return Result(None, status=3)
 
+@not_implemented("no model inference; the old body thresholded band 1 > 100 and called it ML")
 def ClassifyPixelsUsingMachineLearning(in_raster, out_raster, in_model, processing_mode="Local"):
     """
     Executes a trained classical ML model (Random Forest, SVM, MLC) across a raster.
@@ -283,6 +289,7 @@ def ClassifyPixelsUsingMachineLearning(in_raster, out_raster, in_model, processi
         logger.error(f"Inference failed: {e}")
         return Result(None, status=3)
 
+@not_implemented("no GAN; bilinear upsampling labelled as super-resolution (and Nexa keeps synthetic data out)")
 def GenerateSyntheticData(in_raster, out_raster, scale_factor=2):
     """
     Simulates a GAN (Generative Adversarial Network) for Super-Resolution.

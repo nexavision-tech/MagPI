@@ -67,20 +67,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger("MagPI_Core")
 
-# 4. Core Messaging Functions (Loaded dynamically from messaging.py)
+# 4. Unknown names fail loudly (Dec 4 2026): this used to hand back a MockArcPyObject whose calls returned
+# Result("Mock_Fallback_Output"), so a science script could "succeed" on fake objects. MagPINotImplemented is an
+# AttributeError too, so hasattr() and `from magpi import <submodule>` still behave.
+from ._honest import MagPINotImplemented  # noqa: E402
+
+
 def __getattr__(name):
-    """Catches calls to unsupported legacy functions and prevents fatal crashes."""
-    logger.warning(f"Unsupported legacy call intercepted: arcpy.{name}")
-    
-    class MockArcPyObject:
-        def __call__(self, *args, **kwargs):
-            logger.warning(f"Mock executed for arcpy.{name} with args: {args}")
-            return Result("Mock_Fallback_Output")
-            
-        def __getattr__(self, attr):
-            return MockArcPyObject()
-            
-    return MockArcPyObject()
+    if name.startswith("__"):
+        raise AttributeError(name)
+    raise MagPINotImplemented(f"magpi.{name} is not implemented (arcpy.{name} has no MagPI equivalent yet)")
 
 # Initialize the environment upon import
 logger.info("MagPI Translation Matrix Online. Bypassing legacy dependencies.")

@@ -4,10 +4,12 @@ import logging
 import requests
 import json
 from .objects import Result
+from ._honest import not_implemented
 from .env import env
 
 logger = logging.getLogger("MagPI_Plenum")
 
+@not_implemented("needs astropy; the old body wrote a text file posing as a raster")
 def IngestFITS(file_path, out_raster):
     """
     Ingests Flexible Image Transport System (FITS) files commonly used by NASA and astrophysicists.
@@ -41,6 +43,7 @@ def IngestFITS(file_path, out_raster):
         logger.error(f"FITS Ingestion failed: {e}")
         return Result(None, status=3)
 
+@not_implemented("the old body wrote hardcoded Kp/solar-wind numbers as if live; use NOAA SWPC directly")
 def StreamSpaceWeather(out_json):
     """
     Connects to the NOAA Space Weather Prediction Center (SWPC) API to stream live 
@@ -74,6 +77,7 @@ def StreamSpaceWeather(out_json):
         logger.error(f"Space Weather streaming failed: {e}")
         return Result(None, status=3)
 
+@not_implemented("needs sgp4/skyfield; the old body wrote a text file posing as vectors")
 def StarlinkConstellationTracker(out_vector):
     """
     Ingests live Two-Line Elements (TLEs) from CelesTrak to map the real-time EM 

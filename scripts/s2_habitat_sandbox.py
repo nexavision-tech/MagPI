@@ -314,7 +314,10 @@ def main():
                           f"{p.get('eo:cloud_cover'):.2f}%, baseline {p.get('s2:processing_baseline')}). "
                           f"Clear {st['clear_frac']:.1%} of AOI; open water {st['water_frac_of_clear']:.2%} of seen "
                           f"pixels; known-water {', '.join(k['name'] + ' ' + k['status'] for k in kw) or 'n/a'}. "
-                          f"STAC: {item.get_self_href()}")
+                          + (f"Tile footprint covers {cov:.0%} of the AOI box: the rest lies past this MGRS tile's "
+                             f"edge (seam with the neighbouring tile), so it is tile geometry, not missing or "
+                             f"cloudy pixels; stats cover the part inside the tile. " if cov < 0.999 else "")
+                          + f"STAC: {item.get_self_href()}")
     mb = (net_rx_bytes() - rx0) / 1e6
     print(f"network: ~{mb:.0f} MB (system-wide counter)")
     if a.dry_run:
