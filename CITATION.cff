@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use MagPI in research or a project, please cite it as below."
+title: "MagPI (Magnetic & Planetary Integrations): an open-source arcpy-compatible translation matrix"
+type: software
+authors:
+  - given-names: "Christopher B."
+    family-names: "Hanni"
+    affiliation: "NexaVision"
+version: "1.0.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/nexavision-tech/MagPI"
+url: "https://atlas.nexavision.tech"
+abstract: >-
+  MagPI lets existing arcpy scripts run on Linux by changing one import
+  (import magpi as arcpy). Calls are routed to open libraries (GeoPandas,
+  Shapely, Rasterio, NumPy). It includes Sentinel-2 spectral indices
+  (NDVI, NDWI, MNDWI, AWEI_sh) and raises MagPINotImplemented instead of
+  returning fake output for anything not yet built.
+keywords:
+  - GIS
+  - arcpy
+  - geospatial
+  - open source
+  - remote sensing
+  - Sentinel-2
+  - GeoPandas
+  - Rasterio

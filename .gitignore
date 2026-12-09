@@ -36,3 +36,6 @@ node_modules/
 /docs
 magpi/gui/dist/
 magpi_daemon.log
+
+# Logs
+*.log
